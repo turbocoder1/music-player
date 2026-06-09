@@ -1,0 +1,154 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: radial-gradient(circle, #1a103c 0%, #070412 100%);
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: "Poppins", sans-serif;
+  overflow: hidden;
+}
+
+/* حاوية مشغل الموسيقى الزجاجية */
+.player-container {
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 24px;
+  padding: 30px;
+  width: 350px;
+  text-align: center;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* صورة الألبوم وحركتها الدائرية */
+.album-art {
+  position: relative;
+  width: 180px;
+  height: 180px;
+  margin: 0 auto 25px;
+}
+
+.album-art img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid rgba(0, 242, 254, 0.5);
+  animation: rotateAlbum 20s infinite linear;
+  animation-play-state: paused; /* تقف وتشتغل مع الـ Play */
+}
+
+/* تأثير التوهج النبضي خلف الصورة */
+.circle-glow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  box-shadow: 0 0 30px #00f2fe;
+  opacity: 0.4;
+  animation: pulseGlow 2s infinite ease-in-out;
+}
+
+.track-details h2 {
+  color: #fff;
+  font-size: 1.5rem;
+  margin-bottom: 5px;
+  letter-spacing: 1px;
+}
+
+.track-details h3 {
+  color: #00f2fe;
+  font-size: 0.9rem;
+  margin-bottom: 25px;
+  font-weight: 400;
+}
+
+/* شريط التقدم */
+.progress-container {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 5px;
+  cursor: pointer;
+  margin-bottom: 25px;
+  height: 6px;
+  width: 100%;
+  position: relative;
+}
+
+.progress {
+  background: linear-gradient(90deg, #00f2fe, #4facfe);
+  border-radius: 5px;
+  height: 100%;
+  width: 0%; /* يتغير بالجافا سكريبت */
+  transition: width 0.1s linear;
+  box-shadow: 0 0 10px #00f2fe;
+}
+
+/* الأزرار التفاعلية */
+.controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 25px;
+}
+
+.action-btn {
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition:
+    color 0.3s,
+    transform 0.2s;
+}
+
+.action-btn:hover {
+  color: #00f2fe;
+  transform: scale(1.1);
+}
+
+.main-btn {
+  background: linear-gradient(135deg, #00f2fe 0%, #4facfe 100%);
+  color: #000;
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  font-size: 1.4rem;
+  box-shadow: 0 0 20px rgba(0, 242, 254, 0.4);
+}
+
+.main-btn:hover {
+  color: #fff;
+  box-shadow: 0 0 30px #00f2fe;
+}
+
+/* الأنميشنز */
+@keyframes rotateAlbum {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pulseGlow {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.4;
+  }
+  50% {
+    transform: scale(1.05);
+    opacity: 0.7;
+  }
+}
